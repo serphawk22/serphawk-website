@@ -424,3 +424,13 @@ FodyWeavers.xsd
 
 # Official VS Code C# Dev Kit Extension exclusion
 #*.lscache
+
+# Next.js and Vercel local files
+/.next/
+/.vercel/
+/.env*
+
+# Local Razorpay submission materials
+/submission/
+.vercel
+.env*
