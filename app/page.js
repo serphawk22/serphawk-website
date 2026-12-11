@@ -11,14 +11,14 @@ export default function Home() {
         <div className="hero-copy">
           <p className="eyebrow"><span />CRM & SOFTWARE DEVELOPMENT</p>
           <h1>Better tools for<br className="wide-only" /> doing <em>business.</em></h1>
-          <p>Manage leads, conversations, proposals, and invoices in Serphawk CRM. Get custom software and websites built for the way your team works.</p>
+          <p>Manage leads, conversations, proposals, and invoices in SERP Hawk CRM. Get custom software and websites built for the way your team works.</p>
           <div className="actions"><Link className="button button-primary" href="/contact?topic=CRM%20subscription">Get a quote</Link><Link className="button button-line" href="#products">Explore the CRM</Link></div>
         </div>
         <WorkspacePreview />
       </div>
     </section>
     <section className="section shell" id="products">
-      <div className="split-heading"><div><p className="eyebrow">SERPHAWK CRM</p><h2>From first enquiry<br />to signed deal.</h2></div><p>Give your team one place to see what’s happening with a lead, what was promised, and what needs to happen next. Available modules depend on your workspace configuration.</p></div>
+      <div className="split-heading"><div><p className="eyebrow">SERP Hawk CRM</p><h2>From first enquiry<br />to signed deal.</h2></div><p>Give your team one place to see what’s happening with a lead, what was promised, and what needs to happen next. Available modules depend on your workspace configuration.</p></div>
       <div className="feature-grid">
         <article><span className="feature-icon icon-pipeline" aria-hidden="true"/><h3>Leads & follow-ups</h3><p>Track opportunities, assign owners, and schedule follow-ups so everyone knows the next step.</p></article>
         <article><span className="feature-icon icon-inbox" aria-hidden="true"/><h3>Inbox & outreach</h3><p>Bring email conversations into the CRM, draft replies, and find the correspondence linked to a lead or client.</p></article>
@@ -34,6 +34,6 @@ export default function Home() {
     </section>
     <section className="section shell process-section"><div><p className="eyebrow">HOW IT WORKS</p><h2>From quote to access.</h2></div><ol className="steps">{purchaseSteps.map(([title, description]) => <li key={title}><h3>{title}</h3><p>{description}</p></li>)}</ol></section>
     <section className="section shell faq-section"><div><p className="eyebrow">FAQS</p><h2>Common questions.</h2></div><div>{faqs.map(([question, answer]) => <details key={question}><summary>{question}</summary><p>{answer}</p></details>)}</div></section>
-    <section className="section shell"><div className="contact-band"><div><h2>Talk to Serphawk.</h2><p><a href={`mailto:${business.email}`}>{business.email}</a> <span aria-hidden="true">·</span> <a href={`tel:${business.tel}`}>{business.phone}</a></p><p>{business.address}</p></div><Link className="button button-primary" href="/contact">Contact us</Link></div></section>
+    <section className="section shell"><div className="contact-band"><div><h2>Talk to SERP Hawk.</h2><p><a href={`mailto:${business.email}`}>{business.email}</a> <span aria-hidden="true">·</span> <a href={`tel:${business.tel}`}>{business.phone}</a></p><p>{business.address}</p></div><Link className="button button-primary" href="/contact">Contact us</Link></div></section>
   </>;
 }

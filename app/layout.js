@@ -7,15 +7,15 @@ import { business, legalLinks, navigation } from '../lib/content';
 
 export const metadata = {
   metadataBase: new URL(business.website),
-  title: { default: 'Serphawk | CRM, Software & Web Development', template: '%s | Serphawk' },
-  description: 'Serphawk builds CRM software, custom business applications and websites for teams that serve customers.',
+  title: { default: 'SERP Hawk | CRM, Software & Web Development', template: '%s | SERP Hawk' },
+  description: 'SERP Hawk builds CRM software, custom business applications and websites for teams that serve customers.',
   icons: { icon: '/serphawk-logo.png' },
 };
 
 function Brand() {
-  return <Link className="brand" href="/" aria-label="Serphawk home">
+  return <Link className="brand" href="/" aria-label="SERP Hawk home">
     <Image src="/serphawk-logo.png" width={35} height={35} alt="" />
-    <span>serphawk<span className="brand-dot">.</span></span>
+    <span>SERP Hawk<span className="brand-dot">.</span></span>
   </Link>;
 }
 
@@ -39,7 +39,7 @@ export default function RootLayout({ children }) {
         <div><h2>Policies</h2><ul>{legalLinks.map(([label, href]) => <li key={href}><Link href={href}>{label}</Link></li>)}</ul></div>
         <div><h2>Contact</h2><address><a href={`mailto:${business.email}`}>{business.email}</a><br /><a href={`tel:${business.tel}`}>{business.phone}</a><br />{business.address}</address></div>
       </div>
-      <div className="shell footer-bottom"><span>© {new Date().getFullYear()} {business.legalName}</span><span>CIN {business.cin}</span></div>
+      <div className="shell footer-bottom"><span>© {new Date().getFullYear()} {business.legalName}</span></div>
     </footer>
   </body></html>;
 }

@@ -55,7 +55,7 @@ export default function ContactForm({ topics, initialTopic, siteKey }) {
       if (!response.ok || !result.ok) throw new Error(result.error || 'Your message could not be sent.');
       form.reset();
       setStatus('sent');
-      setMessage('Your enquiry was sent to the Serphawk team.');
+      setMessage('Your enquiry was sent to the SERP Hawk team.');
     } catch (error) {
       setStatus('idle');
       setMessage(error.message || 'Your message could not be sent. Please try again or contact us directly.');
