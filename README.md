@@ -1,6 +1,6 @@
-# Serphawk website
+# SERP Hawk website
 
-The public website covers Serphawk CRM, custom software and web development, quote requests, and the Razorpay review pages.
+The public website covers SERP Hawk CRM, custom software and web development, quote requests, and the Razorpay review pages.
 
 ## Local development
 
@@ -31,4 +31,4 @@ Verify delivery to the business inbox on the preview before assigning `serphawk.
 | Privacy Policy | `https://serphawk.in/privacy-policy` |
 | Cancellation & Refund Policy | `https://serphawk.in/cancellation-refund-policy` |
 
-The sample invoice is delivered separately for the Razorpay review package. Quotes are arranged by the Serphawk team and the website is publicly browsable. If a reviewer requests application access, provision a dedicated CRM demo workspace and share access privately.
+The sample invoice is delivered separately for the Razorpay review package. Quotes are arranged by the SERP Hawk team and the website is publicly browsable. If a reviewer requests application access, provision a dedicated CRM demo workspace and share access privately.

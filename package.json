@@ -2,7 +2,7 @@
   "name": "serphawk-website",
   "version": "1.0.0",
   "type": "module",
-  "description": "Public Serphawk website",
+  "description": "Public SERP Hawk website",
   "scripts": {
     "test": "node --test",
     "dev": "next dev",

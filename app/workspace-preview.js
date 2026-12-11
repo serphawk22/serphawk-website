@@ -21,7 +21,7 @@ export default function WorkspacePreview() {
   const [active, setActive] = useState('Pipeline');
   const view = views[active];
   return <figure className="workspace">
-    <div className="demo-top"><span className="demo-mark" aria-hidden="true">s.</span><span>Serphawk CRM</span><span className="sample">Sample data</span></div>
+    <div className="demo-top"><span className="demo-mark" aria-hidden="true">s.</span><span>SERP Hawk CRM</span><span className="sample">Sample data</span></div>
     <div className="demo-body">
       <div className="demo-nav" role="group" aria-label="Preview CRM modules">{Object.keys(views).map(label => <button type="button" key={label} aria-pressed={active === label} onClick={() => setActive(label)}>{label}</button>)}</div>
       <div className="demo-content" aria-live="polite"><p className="demo-title">{view.label}</p><p className="demo-description">{view.note}</p>

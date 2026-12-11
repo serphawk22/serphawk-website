@@ -46,7 +46,7 @@ export async function POST(request) {
     const delivery = await fetch('https://api.resend.com/emails', {
       method: 'POST', signal: AbortSignal.timeout(8000),
       headers: { Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ from, to: [business.email], reply_to: email, subject: `Serphawk website enquiry — ${topic}`, text: `Name: ${name}\nEmail: ${email}\nTopic: ${topic}\n\n${message}` }),
+      body: JSON.stringify({ from, to: [business.email], reply_to: email, subject: `SERP Hawk website enquiry — ${topic}`, text: `Name: ${name}\nEmail: ${email}\nTopic: ${topic}\n\n${message}` }),
     });
     if (!delivery.ok) return error(unavailable, 502);
   } catch {
