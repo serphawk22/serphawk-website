@@ -1,6 +1,7 @@
 import Link from 'next/link';
-import { business, faqs, offerings, purchaseSteps } from '../lib/content';
-import WorkspacePreview from './workspace-preview';
+import { business, faqs, flagshipProducts, offerings, purchaseSteps, upiBenefits } from '../lib/content';
+import HeroShowcase from './hero-showcase';
+import UpiPreview from './upi-preview';
 
 export const metadata = { alternates: { canonical: '/' } };
 
@@ -9,16 +10,84 @@ export default function Home() {
     <section className="hero">
       <div className="shell hero-grid">
         <div className="hero-copy">
-          <p className="eyebrow"><span />CRM & SOFTWARE DEVELOPMENT</p>
-          <h1>Better tools for<br className="wide-only" /> doing <em>business.</em></h1>
-          <p>Manage leads, conversations, proposals, and invoices in SERP Hawk CRM. Get custom software and websites built for the way your team works.</p>
-          <div className="actions"><Link className="button button-primary" href="/contact?topic=CRM%20subscription">Get a quote</Link><Link className="button button-line" href="#products">Explore the CRM</Link></div>
+          <p className="eyebrow"><span />TECHNOLOGY THAT POWERS BUSINESSES & DIGITAL PAYMENTS</p>
+          <h1>Building smarter<br className="wide-only" /> business & <em>payment</em> experiences.</h1>
+          <p>From intelligent business management with SERP Hawk CRM to convenient digital bill payments with SERP UPI, we build technology that simplifies everyday operations.</p>
+          <div className="actions"><Link className="button button-primary" href="#products">Explore our products</Link><Link className="button button-line" href="/contact">Contact us</Link></div>
         </div>
-        <WorkspacePreview />
+        <HeroShowcase />
       </div>
     </section>
-    <section className="section shell" id="products">
-      <div className="split-heading"><div><p className="eyebrow">SERP Hawk CRM</p><h2>From first enquiry<br />to signed deal.</h2></div><p>Give your team one place to see what’s happening with a lead, what was promised, and what needs to happen next. Available modules depend on your workspace configuration.</p></div>
+    <section className="section shell products-showcase" id="products">
+      <div className="split-heading">
+        <div><p className="eyebrow">OUR PRODUCTS</p><h2>Our Products – Built to Simplify Your World.</h2></div>
+        <p>Smart technology solutions for modern businesses and everyday digital transactions — crafted under one roof with dedicated platforms for CRM and bill payments.</p>
+      </div>
+      <div className="products-grid">
+        {flagshipProducts.map((product) => (
+          <article className={`product-card product-card-${product.id}`} key={product.id}>
+            <div className={`product-visual product-visual-${product.id}`} aria-hidden="true">
+              {product.id === 'crm' ? (
+                <div className="pv-shell">
+                  <div className="pv-bar"><span className="pv-badge">s.</span><span>SERP Hawk CRM</span><span className="pv-chip">Workspace</span></div>
+                  <div className="pv-cols">
+                    <div className="pv-col"><span>Pipeline</span><strong>18 active</strong></div>
+                    <div className="pv-col"><span>Inbox</span><strong>Unified</strong></div>
+                    <div className="pv-col"><span>Invoices</span><strong>Connected</strong></div>
+                  </div>
+                </div>
+              ) : (
+                <div className="pv-shell pv-shell-upi">
+                  <div className="pv-bar"><span className="pv-badge pv-badge-upi">₹</span><span>SERP UPI</span><span className="pv-chip">6-Digit PIN</span></div>
+                  <div className="pv-cols">
+                    <div className="pv-col"><span>LIC</span><strong>Premium</strong></div>
+                    <div className="pv-col"><span>NBPDCL</span><strong>North Bihar</strong></div>
+                    <div className="pv-col"><span>SBPDCL</span><strong>South Bihar</strong></div>
+                  </div>
+                </div>
+              )}
+            </div>
+            <div className="product-card-body">
+              <p className="eyebrow">{product.category}</p>
+              <h3>{product.name}</h3>
+              <p className="product-card-desc">{product.description}</p>
+              <ul className="product-feature-list">
+                {product.features.map((feature) => <li key={feature}>{feature}</li>)}
+              </ul>
+              <div className="product-card-footer">
+                <a className="button button-primary" href={product.href} target="_blank" rel="noopener noreferrer">{product.cta}</a>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+    <section className="section upi-spotlight" id="serp-upi">
+      <div className="shell upi-spotlight-grid">
+        <div className="upi-spotlight-copy">
+          <p className="eyebrow">SERP UPI SPOTLIGHT</p>
+          <h2>SERP UPI – Simplifying Everyday Bill Payments.</h2>
+          <p className="upi-spotlight-lead">Manage your LIC premiums and Bihar electricity bills from one convenient platform. Fetch bill details, stay on top of due dates with timely reminders, and track every payment in one place.</p>
+          <div className="upi-benefits">
+            {upiBenefits.map((benefit) => (
+              <div className="upi-benefit-item" key={benefit.title}>
+                <span className={`upi-benefit-icon upi-icon-${benefit.icon}`} aria-hidden="true" />
+                <div>
+                  <h3>{benefit.title}</h3>
+                  <p>{benefit.description}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+        <UpiPreview />
+      </div>
+    </section>
+    <section className="section shell" id="serp-hawk-crm">
+      <div className="split-heading">
+        <div><p className="eyebrow">SERP Hawk CRM</p><h2>Manage Your Entire Business with SERP Hawk CRM.</h2></div>
+        <p>Give your team one place to see what’s happening with a lead, what was promised, and what needs to happen next. Available modules depend on your workspace configuration.</p>
+      </div>
       <div className="feature-grid">
         <article><span className="feature-icon icon-pipeline" aria-hidden="true"/><h3>Leads & follow-ups</h3><p>Track opportunities, assign owners, and schedule follow-ups so everyone knows the next step.</p></article>
         <article><span className="feature-icon icon-inbox" aria-hidden="true"/><h3>Inbox & outreach</h3><p>Bring email conversations into the CRM, draft replies, and find the correspondence linked to a lead or client.</p></article>
